@@ -65,7 +65,23 @@ sudo systemctl start rust-epoll-server
 ```
 
 ### Running with Docker
+
 Build a Docker image:
+
+```dockerfile
+FROM rust:latest
+
+WORKDIR /app
+COPY . .
+
+RUN cargo build --release
+
+EXPOSE 8080
+
+CMD ["./target/release/raw-epoll-http-server"]
+```
+
+Build and run the Docker container:
 
 ```bash
 docker build -t rust-epoll-server .
